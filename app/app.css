@@ -254,3 +254,13 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.13);padding
 .cart-line-actions form{margin:0}
 .cart-line-actions .remove-line{background:transparent;border:0;cursor:pointer;font:11px 'DM Sans',sans-serif}
 @media(max-width:700px){.cart-summary{padding:20px}.discount-form button{padding:0 13px}}
+
+
+/* Reliable SVG cart controls */
+.cart-icon{display:inline-block;width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.quantity-stepper .stepper-button{display:grid;place-items:center;min-width:34px;min-height:34px;padding:0;border:1px solid #d8d2c7;background:#f7f5ef;color:#20251f;cursor:pointer;touch-action:manipulation}
+.quantity-stepper .stepper-button svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.quantity-stepper .stepper-button:disabled{opacity:.35;cursor:not-allowed}
+.cart-line-actions .remove-line{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 7px;color:#9d4d39;text-decoration:none}
+.cart-line-actions .remove-line svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.cart-line-actions .remove-line span{font-size:10px}
