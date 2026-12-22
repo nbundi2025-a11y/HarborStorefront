@@ -24,7 +24,10 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "typescript": "^5.9.0",
-    "vite": "^8.0.0"
+    "vite": "^8.0.0",
+    "@shopify/oxygen-workers-types": "latest"
   },
-  "engines": { "node": "^22.22 || ^24" }
+  "engines": {
+    "node": "^22.22 || ^24"
+  }
 }
