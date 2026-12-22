@@ -3,7 +3,7 @@ import {envContext} from "../lib/env";
 
 function getCartId(request: Request) {
   const cookie=request.headers.get("Cookie")||"";
-  const match=cookie.match(/(?:^|;\\s*)hs_cart=([^;]+)/);
+  const match=cookie.match(/(?:^|;\s*)hs_cart=([^;]+)/);
   return match?decodeURIComponent(match[1]):null;
 }
 function cartCookie(id: string) {
