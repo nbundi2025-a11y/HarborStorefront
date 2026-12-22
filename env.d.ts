@@ -1,5 +1,15 @@
 /// <reference types="vite/client" />
+/// <reference types="react-router" />
 /// <reference types="@shopify/oxygen-workers-types" />
+
+import type {CacheInstance} from "@shopify/hydrogen";
+
+declare module "react-router" {
+  interface RouterContextProvider {
+    cache: CacheInstance;
+    waitUntil: ExecutionContext["waitUntil"];
+  }
+}
 
 interface Env {
   PUBLIC_STORE_DOMAIN: string;
