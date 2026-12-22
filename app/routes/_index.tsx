@@ -29,7 +29,7 @@ export default function Home({loaderData}: {loaderData: Awaited<ReturnType<typeo
     <header className="header">
       <Link className="brand" to="/" aria-label="Harbor and Stride home">HARBOR <span>&amp;</span> STRIDE</Link>
       <nav aria-label="Main navigation"><Link to="/#collections">Collections</Link><Link to="/#featured">New &amp; noteworthy</Link><Link to="/#story">Our story</Link></nav>
-      <Link className="cart" to="/cart"><span className="cart-icon">♧</span> My Cart <span className="cart-arrow">↗</span></Link>
+      <Link className="cart" to="/cart"><svg className="cart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" /><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg> My Cart <span className="cart-arrow">↗</span></Link>
     </header>
     <section className="hero">
       <div className="hero-copy"><p className="eyebrow">THE HARBOR &amp; STRIDE EDIT</p><h1>Good things.<br/><em>Well found.</em></h1><p className="intro">A considered mix of everyday style, useful technology and pieces worth keeping. Explore the details, find your favourites and make more of every day.</p><Link className="primary" to={collections[0] ? `/collections/${collections[0].handle}` : "#featured"}>Discover the collection <span>↗</span></Link><div className="hero-proof"><span>CURATED FINDS</span><i/> <span>EVERYDAY VALUE</span><i/> <span>MADE TO DISCOVER</span></div></div>
