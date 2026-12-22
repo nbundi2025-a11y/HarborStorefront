@@ -29,7 +29,7 @@ export default function Home({loaderData}: {loaderData: Awaited<ReturnType<typeo
     <header className="header">
       <Link className="brand" to="/" aria-label="Harbor and Stride home">HARBOR <span>&amp;</span> STRIDE</Link>
       <nav aria-label="Main navigation"><Link to="/#collections">Collections</Link><Link to="/#featured">New &amp; noteworthy</Link><Link to="/#story">Our story</Link></nav>
-      <Link className="cart" to="/cart"><span className="cart-icon">♧</span> Bag <span className="cart-arrow">↗</span></Link>
+      <Link className="cart" to="/cart"><span className="cart-icon">♧</span> My Cart <span className="cart-arrow">↗</span></Link>
     </header>
     <section className="hero">
       <div className="hero-copy"><p className="eyebrow">THE HARBOR &amp; STRIDE EDIT</p><h1>Good things.<br/><em>Well found.</em></h1><p className="intro">A considered mix of everyday style, useful technology and pieces worth keeping. Explore the details, find your favourites and make more of every day.</p><Link className="primary" to={collections[0] ? `/collections/${collections[0].handle}` : "#featured"}>Discover the collection <span>↗</span></Link><div className="hero-proof"><span>CURATED FINDS</span><i/> <span>EVERYDAY VALUE</span><i/> <span>MADE TO DISCOVER</span></div></div>
@@ -43,6 +43,6 @@ export default function Home({loaderData}: {loaderData: Awaited<ReturnType<typeo
       <div className="featured-note">LIVE SHOPIFY PRODUCTS · CURRENT STORE PRICING</div>
     </section>
     <section id="story" className="story"><div className="story-mark">H&amp;S</div><p className="eyebrow">A LITTLE ABOUT US</p><h2>Thoughtful finds.<br/><em>Everyday living.</em></h2><p>Harbor &amp; Stride brings together style, useful essentials and modern technology. Our aim is simple: make discovering something you love feel easy, clear and enjoyable.</p><Link className="story-link" to={collections[0] ? `/collections/${collections[0].handle}` : "/#featured"}>Explore what’s new <span>↗</span></Link></section>
-    <footer id="footer"><div className="footer-main"><Link className="brand" to="/">HARBOR <span>&amp;</span> STRIDE</Link><p>Discover more. Live well. Move confidently.</p></div><div className="footer-links"><Link to="/#collections">Collections</Link><Link to="/#featured">Featured</Link><Link to="/cart">Shopping bag</Link></div><small>© {new Date().getFullYear()} Harbor &amp; Stride. All rights reserved.</small></footer>
+    <footer id="footer"><div className="footer-main"><Link className="brand" to="/">HARBOR <span>&amp;</span> STRIDE</Link><p>Discover more. Live well. Move confidently.</p></div><div className="footer-links"><Link to="/#collections">Collections</Link><Link to="/#featured">Featured</Link><Link to="/cart">My Cart</Link></div><small>© {new Date().getFullYear()} Harbor &amp; Stride. All rights reserved.</small></footer>
   </main>;
 }
