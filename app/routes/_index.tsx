@@ -1,14 +1,6 @@
 import {Link} from "react-router";
 import {envContext} from "../lib/env";
 
-const categories = [
-  {name:"Clothing",description:"Everyday essentials and statement pieces",href:"/collections/clothing",number:"01"},
-  {name:"Shoes",description:"Step into comfort and confidence",href:"/collections/shoes",number:"02"},
-  {name:"Bags & Accessories",description:"The finishing touches",href:"/collections/accessories",number:"03"},
-  {name:"Watches",description:"Timepieces with character",href:"/collections/watches",number:"04"},
-  {name:"Technology",description:"Useful tech for modern living",href:"/collections/technology",number:"05"}
-];
-
 export async function loader({context}: {context: any}) {
   const env = context.get(envContext);
   if (!env?.PUBLIC_STORE_DOMAIN || !env?.PRIVATE_STOREFRONT_API_TOKEN) {
@@ -20,23 +12,37 @@ export async function loader({context}: {context: any}) {
     headers: {"Content-Type": "application/json","Shopify-Storefront-Private-Token": env.PRIVATE_STOREFRONT_API_TOKEN},
     body: JSON.stringify({query: `query HarborStorefrontConnection {
       shop { name }
+      collections(first: 12) { nodes { id title handle description } }
       products(first: 8) { nodes { id title handle featuredImage { url altText } priceRange { minVariantPrice { amount currencyCode } } compareAtPriceRange { minVariantPrice { amount currencyCode } } } }
     }`})
   });
   if (!response.ok) throw new Response("Unable to connect to the Shopify Storefront API.", {status: 502});
   const result = await response.json() as any;
   if (result.errors?.length || !result.data?.shop) throw new Response("Shopify responded, but the Storefront API query failed.", {status: 502});
-  return {shopName: result.data.shop.name || "Harbor & Stride",products: result.data.products?.nodes || []};
+  return {shopName: result.data.shop.name || "Harbor & Stride", products: result.data.products?.nodes || [], collections: (result.data.collections?.nodes || []).filter((c:any)=>c.handle !== "frontpage")};
 }
 
 export default function Home({loaderData}: {loaderData: Awaited<ReturnType<typeof loader>>}) {
-  return <main>
-    <div className="announcement">COMPLIMENTARY DISCOVERY · THOUGHTFUL FINDS FOR EVERYDAY LIVING <span>✦</span></div>
-    <header className="header"><Link className="brand" to="/">HARBOR <span>&amp;</span> STRIDE</Link><nav><a href="#collections">Shop</a><a href="#featured">Featured</a><a href="#story">Our story</a><a href="#footer">Contact</a></nav><Link className="cart" to="/cart">Your bag <span>↗</span></Link></header>
-    <section className="hero"><div className="hero-copy"><p className="eyebrow">THE EVERYDAY EDIT · 2026</p><h1>Find your<br/><em>next favourite.</em></h1><p className="intro">A considered collection of style, useful technology and everyday essentials. Discover pieces that bring a little more character to the way you live.</p><a className="primary" href="#collections">Explore the collection <span>→</span></a><p className="hero-note">CURATED FINDS &nbsp;·&nbsp; EVERYDAY VALUE &nbsp;·&nbsp; WORLDWIDE</p></div><div className="hero-art"><div className="sun"></div><div className="art-label">H&amp;S / EST. 2026</div><div className="art-caption">DISCOVER<br/>YOUR EVERYDAY</div><div className="hero-stamp">THE<br/>H&amp;S EDIT</div></div></section>
-    <section id="collections" className="collections"><div className="section-heading"><div><p className="eyebrow">A PLACE FOR GOOD FINDS</p><h2>Explore our world</h2></div><p>From the pieces you wear to the things you use, find something that feels just right.</p></div><div className="category-grid">{categories.map(c=><Link className="category" to={c.href} key={c.name}><span className="category-number">{c.number}</span><div><h3>{c.name}</h3><p>{c.description}</p></div><span className="arrow">↗</span></Link>)}</div></section>
-    <section id="featured" className="featured-section"><div className="section-heading"><div><p className="eyebrow">HANDPICKED FROM OUR STORE</p><h2>Worth a closer look</h2></div><p>Explore a few favourites from our live Shopify collection.</p></div><div className="home-product-grid">{loaderData.products.map((product:any)=><Link className="home-product-card" to={`/products/${product.handle}`} key={product.id}><div className="home-product-image">{product.featuredImage?.url?<img src={product.featuredImage.url} alt={product.featuredImage.altText||product.title}/>:<div className="product-placeholder">H&amp;S</div>}<span className="quick-view">Discover ↗</span></div><div className="home-product-meta"><h3>{product.title}</h3><p className="home-prices">{product.priceRange?.minVariantPrice?.amount} {product.priceRange?.minVariantPrice?.currencyCode}{product.compareAtPriceRange?.minVariantPrice?.amount && Number(product.compareAtPriceRange.minVariantPrice.amount)>Number(product.priceRange?.minVariantPrice?.amount)?<><del>{product.compareAtPriceRange.minVariantPrice.amount} {product.compareAtPriceRange.minVariantPrice.currencyCode}</del><span className="sale-tag">SALE</span></>:null}</p></div></Link>)}</div><div className="featured-note">LIVE PRODUCTS · PRICES DISPLAYED FROM SHOPIFY</div></section>
-    <section id="story" className="story"><p className="eyebrow">THE HARBOR &amp; STRIDE APPROACH</p><h2>Made for the rhythm<br/>of <em>real life.</em></h2><p>We believe the best everyday discoveries combine thoughtful design, practical function and lasting value. Welcome to Harbor &amp; Stride.</p><a className="story-link" href="#collections">Find your next favourite ↗</a></section>
-    <footer id="footer"><div><Link className="brand" to="/">HARBOR <span>&amp;</span> STRIDE</Link><p>Discover more. Live well. Move confidently.</p></div><small>© {new Date().getFullYear()} Harbor &amp; Stride. All rights reserved.</small></footer>
+  const collections = loaderData.collections;
+  return <main className="storefront">
+    <div className="announcement">A BETTER EVERYDAY STARTS WITH A GOOD FIND <span>✦</span> WORLDWIDE DISCOVERY</div>
+    <header className="header">
+      <Link className="brand" to="/" aria-label="Harbor and Stride home">HARBOR <span>&amp;</span> STRIDE</Link>
+      <nav aria-label="Main navigation"><Link to="/#collections">Collections</Link><Link to="/#featured">New &amp; noteworthy</Link><Link to="/#story">Our story</Link></nav>
+      <Link className="cart" to="/cart"><span className="cart-icon">♧</span> Bag <span className="cart-arrow">↗</span></Link>
+    </header>
+    <section className="hero">
+      <div className="hero-copy"><p className="eyebrow">THE HARBOR &amp; STRIDE EDIT</p><h1>Good things.<br/><em>Well found.</em></h1><p className="intro">A considered mix of everyday style, useful technology and pieces worth keeping. Explore the details, find your favourites and make more of every day.</p><Link className="primary" to={collections[0] ? `/collections/${collections[0].handle}` : "#featured"}>Discover the collection <span>↗</span></Link><div className="hero-proof"><span>CURATED FINDS</span><i/> <span>EVERYDAY VALUE</span><i/> <span>MADE TO DISCOVER</span></div></div>
+      <div className="hero-art" role="img" aria-label="Harbor and Stride editorial brand artwork"><div className="hero-art-top"><span>H&amp;S — THE EDIT</span><span>NO. 001 / 2026</span></div><div className="hero-art-orbit orbit-one"/><div className="hero-art-orbit orbit-two"/><div className="hero-art-disc"/><div className="hero-art-block"/><div className="hero-art-bottom"><strong>DISCOVER<br/>YOUR EVERYDAY.</strong><span>STYLE · OBJECTS · TECH</span></div></div>
+    </section>
+    <section id="collections" className="collections"><div className="section-heading"><div><p className="eyebrow">SHOP BY INTEREST</p><h2>Explore the collections</h2></div><p>Find your way to the pieces that fit your life. Every collection is connected to the live products in our store.</p></div>
+      {collections.length ? <div className="category-grid">{collections.map((c:any,i:number)=><Link className="category" to={`/collections/${c.handle}`} key={c.id}><span className="category-number">{String(i+1).padStart(2,"0")}</span><div><h3>{c.title}</h3><p>{c.description?.replace(/<[^>]*>/g," ").slice(0,100) || "Explore the latest finds in this collection."}</p></div><span className="arrow">↗</span></Link>)}</div> : <div className="collection-empty"><p>Our collections are being prepared. Browse the latest products below.</p><a href="#featured">View products ↘</a></div>}
+    </section>
+    <section id="featured" className="featured-section"><div className="section-heading"><div><p className="eyebrow">SELECTED FOR YOU</p><h2>Worth a closer look</h2></div><p>Fresh finds and favourites, pulled directly from our Shopify store.</p></div>
+      {loaderData.products.length ? <div className="home-product-grid">{loaderData.products.map((product:any)=><Link className="home-product-card" to={`/products/${product.handle}`} key={product.id}><div className="home-product-image">{product.featuredImage?.url?<img src={product.featuredImage.url} alt={product.featuredImage.altText||product.title}/>:<div className="product-placeholder">H&amp;S</div>}<span className="quick-view">View details <b>↗</b></span></div><div className="home-product-meta"><h3>{product.title}</h3><p className="home-prices"><strong>{product.priceRange?.minVariantPrice?.amount} {product.priceRange?.minVariantPrice?.currencyCode}</strong>{product.compareAtPriceRange?.minVariantPrice?.amount && Number(product.compareAtPriceRange.minVariantPrice.amount)>Number(product.priceRange?.minVariantPrice?.amount)?<><del>{product.compareAtPriceRange.minVariantPrice.amount} {product.compareAtPriceRange.minVariantPrice.currencyCode}</del><span className="sale-tag">SALE</span></>:null}</p></div></Link>)}</div> : <p className="collection-empty">Products will appear here once published to your online store.</p>}
+      <div className="featured-note">LIVE SHOPIFY PRODUCTS · CURRENT STORE PRICING</div>
+    </section>
+    <section id="story" className="story"><div className="story-mark">H&amp;S</div><p className="eyebrow">A LITTLE ABOUT US</p><h2>Thoughtful finds.<br/><em>Everyday living.</em></h2><p>Harbor &amp; Stride brings together style, useful essentials and modern technology. Our aim is simple: make discovering something you love feel easy, clear and enjoyable.</p><Link className="story-link" to={collections[0] ? `/collections/${collections[0].handle}` : "/#featured"}>Explore what’s new <span>↗</span></Link></section>
+    <footer id="footer"><div className="footer-main"><Link className="brand" to="/">HARBOR <span>&amp;</span> STRIDE</Link><p>Discover more. Live well. Move confidently.</p></div><div className="footer-links"><Link to="/#collections">Collections</Link><Link to="/#featured">Featured</Link><Link to="/cart">Shopping bag</Link></div><small>© {new Date().getFullYear()} Harbor &amp; Stride. All rights reserved.</small></footer>
   </main>;
 }
