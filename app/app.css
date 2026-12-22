@@ -72,3 +72,6 @@ footer{padding-top:55px;padding-bottom:55px}
 footer>div p{font-size:11px;color:#bcb6aa}
 @media(max-width:900px){.home-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-product-image{height:240px}.featured-section{padding:70px 7vw}.category-grid{gap:0 20px}}
 @media(max-width:700px){.hero{padding-top:45px;padding-bottom:55px}.hero-art{height:300px}.category-grid{grid-template-columns:1fr}.category{min-height:94px}.home-product-grid{gap:12px}.home-product-image{height:190px}.home-product-meta{padding:12px}.home-product-meta h3{font-size:15px}.featured-section{padding:60px 6vw}.announcement{font-size:8px;letter-spacing:.08em}.header{padding-left:5vw;padding-right:5vw}.brand{font-size:13px}}
+
+/* Clear sale and compare-at price hierarchy */
+.home-prices{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.home-prices del,.compare-price{color:#8c887f;font-size:11px;font-weight:400;text-decoration:line-through}.sale-tag{display:inline-block;background:#a64f37;color:#fff;padding:4px 7px;font-size:8px;line-height:1;letter-spacing:.1em;font-weight:700}.product-pricing{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.product-pricing .product-price{margin:0;font-weight:700}.product-pricing .compare-price{font-size:13px}
