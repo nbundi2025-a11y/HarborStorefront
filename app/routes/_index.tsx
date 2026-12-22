@@ -28,7 +28,7 @@ export default function Home({loaderData}: {loaderData: Awaited<ReturnType<typeo
     <div className="announcement">A BETTER EVERYDAY STARTS WITH A GOOD FIND <span>✦</span> WORLDWIDE DISCOVERY</div>
     <header className="header">
       <Link className="brand" to="/" aria-label="Harbor and Stride home">HARBOR <span>&amp;</span> STRIDE</Link>
-      <nav aria-label="Main navigation"><Link to="/#collections">Collections</Link><Link to="/#featured">New &amp; noteworthy</Link><Link to="/#story">Our story</Link></nav>
+      <nav aria-label="Main navigation"><Link to="/#collections">Collections</Link><Link to="/#featured">New &amp; noteworthy</Link><Link to="/#story">Our story</Link><Link to="/search">Search</Link></nav>
       <Link className="cart" to="/cart"><svg className="cart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" /><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg> My Cart <span className="cart-arrow">↗</span></Link>
     </header>
     <section className="hero">
