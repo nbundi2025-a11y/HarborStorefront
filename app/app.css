@@ -209,3 +209,22 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.13);padding
 @media(max-width:1050px){.hero{padding-left:6vw;padding-right:6vw;gap:5vw}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-product-image{height:clamp(210px,30vw,330px)}}
 @media(max-width:700px){.announcement{font-size:7px;letter-spacing:.1em}.header{height:72px;padding:0 5vw}.header nav{display:none}.header .brand{font-size:12px}.header .cart{padding:10px 12px;font-size:10px}.hero{min-height:0;padding:55px 7vw 65px;grid-template-columns:1fr;gap:40px}.hero h1{font-size:clamp(55px,14vw,78px)}.hero-art{height:330px;box-shadow:10px 10px 0 #eae4d9}.hero-art-disc{width:220px;height:220px;right:9%;top:45px}.hero-art-bottom strong{font-size:20px}.hero-proof{margin-top:34px;font-size:7px;gap:8px}.collections,.featured-section{padding:65px 6vw}.section-heading{display:block}.section-heading>p{margin-top:12px}.category-grid{grid-template-columns:1fr}.category{min-height:95px}.home-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-product-image{height:clamp(155px,48vw,235px)}.home-product-meta{padding:12px}.home-product-meta h3{font-size:14px;min-height:38px}.home-prices{gap:6px}.story{padding:75px 7vw}.story-mark{font-size:90px;right:5%;top:75%}footer{display:block;padding:42px 7vw}.footer-links{margin:28px 0;flex-wrap:wrap;gap:18px}.catalog-intro{padding:50px 6vw 25px}.product-grid{padding:18px 6vw 70px;gap:12px}.product-card img,.product-card .product-placeholder{height:clamp(165px,48vw,235px)}.product-card h2{font-size:15px}.product-detail{padding:35px 6vw 70px;grid-template-columns:1fr;gap:30px}.product-gallery img{height:clamp(220px,70vw,370px)}.product-info{position:static}.cart-intro{padding:48px 6vw 25px}.cart-layout{padding:25px 6vw 70px}.cart-summary{position:static}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Variant selection and cart quantity controls */
+.add-to-cart-form{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.variant-option,.quantity-option{display:flex;flex-direction:column;gap:7px;width:100%}
+.variant-option label,.quantity-option label{font-size:11px;font-weight:700;letter-spacing:.045em;color:#55574f}
+.variant-option select,.quantity-option input{width:100%;min-height:49px;padding:12px 14px;border:1px solid #d7d1c6;border-radius:2px;background:#fff;color:#252820;font:13px 'DM Sans',sans-serif}
+.quantity-option input{max-width:120px}
+.variant-feedback{font-size:11px;color:#77766e;min-height:16px}
+.add-cart-button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;min-height:55px}
+.add-cart-button>span:first-child{font-size:21px;line-height:1}
+.quantity-stepper{display:inline-flex;align-items:center;gap:13px;border:1px solid #ddd7cb;background:#fff;padding:4px 8px}
+.quantity-stepper strong{font-size:12px;min-width:14px;text-align:center}
+.quantity-stepper form{display:flex}
+.quantity-stepper .stepper-button{width:27px;height:27px;display:grid;place-items:center;padding:0;border:0;background:#f1eee7;color:#262b24;text-decoration:none;font-size:17px;cursor:pointer}
+.quantity-stepper .stepper-button:hover{background:#e4ded2}
+.cart-line-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cart-line-actions .remove-line{font-size:10px;color:#a24e3b;text-decoration:none;border-bottom:1px solid #d8b7aa;padding:6px 0}
+.cart-line-actions .remove-line:hover{color:#6f2e21}
+@media(max-width:700px){.quantity-option input{max-width:100%}.cart-line-actions{gap:10px}}
