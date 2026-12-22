@@ -1,7 +1,11 @@
-echo "# HarborStorefront" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/nbundi2025-a11y/HarborStorefront.git
-git push -u origin main
+# HarborStorefront
+
+Shopify Hydrogen storefront for Harbor & Stride.
+
+## Deployment
+
+This project is intended to deploy to Shopify Oxygen through the Hydrogen deployment workflow.
+
+## Store
+
+Connected Shopify storefront: HarborStore front
