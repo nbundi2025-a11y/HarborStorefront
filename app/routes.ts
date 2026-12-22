@@ -4,4 +4,5 @@ export default [
   route("collections/:handle", "routes/collections.$handle.tsx"),
   route("products/:handle", "routes/products.$handle.tsx"),
   route("cart", "routes/cart.tsx"),
+  route("search", "routes/search.tsx"),
 ] satisfies RouteConfig;
